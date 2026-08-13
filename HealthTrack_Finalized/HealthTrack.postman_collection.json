@@ -1,0 +1,46 @@
+{
+	"info": {
+		"name": "HealthTrack Phase 3 API",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Create Patient",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "fake-super-secret-token",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [{"key": "Content-Type","value": "application/json"}],
+				"url": {"raw": "http://127.0.0.1:8000/patients/","protocol": "http","host": ["127", "0", "0", "1"],"port": "8000","path": ["patients", ""]},
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"first_name\": \"Jane\",\n  \"last_name\": \"Doe\",\n  \"email\": \"jane.doe@example.com\",\n  \"date_of_birth\": \"1950-05-15T00:00:00Z\"\n}"
+				}
+			}
+		},
+		{
+			"name": "Add Vitals",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [{"key": "token","value": "fake-super-secret-token","type": "string"}]
+				},
+				"method": "POST",
+				"header": [{"key": "Content-Type","value": "application/json"}],
+				"url": {"raw": "http://127.0.0.1:8000/patients/1/vitals/","protocol": "http","host": ["127", "0", "0", "1"],"port": "8000","path": ["patients", "1", "vitals", ""]},
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"heart_rate\": 85,\n  \"blood_pressure_systolic\": 130,\n  \"blood_pressure_diastolic\": 85,\n  \"blood_glucose\": 110.5\n}"
+				}
+			}
+		}
+	]
+}
